@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santosh | AI Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --accent: #c9a962;
+            --accent-hover: #e0c078;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                #0d0d0d 0%,
+                #1a1a2e 25%,
+                #16213e 50%,
+                #1a1a2e 75%,
+                #0d0d0d 100%
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .role {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 0;
+            background: var(--bg-secondary);
+        }
+
+        .about h2 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 400;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            max-width: 650px;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 80px 0;
+        }
+
+        .skills h2 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-item {
+            background: var(--bg-secondary);
+            padding: 16px 24px;
+            border-radius: 4px;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-4px);
+            background: #252525;
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(201, 169, 98, 0.15);
+        }
+
+        /* Social Links */
+        .social {
+            padding: 80px 0 120px;
+            text-align: center;
+        }
+
+        .social h2 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 12px 24px;
+            border: 1px solid var(--bg-secondary);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 169, 98, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--bg-secondary);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .about,
+            .skills,
+            .social {
+                padding: 60px 0;
+            }
+
+            .social-links {
+                gap: 12px;
+            }
+
+            .social-links a {
+                min-width: 100px;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Hi, I'm Santosh</h1>
+            <p class="role">AI Engineer</p>
+            <p class="tagline">Building intelligent systems that push the boundaries of what's possible. Turning complex problems into elegant AI solutions.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>
+                I'm passionate about leveraging artificial intelligence to solve real-world challenges.
+                With a deep understanding of machine learning algorithms and neural architectures,
+                I design and deploy scalable AI systems that make an impact.
+            </p>
+            <p>
+                My work spans across natural language processing, computer vision, and generative AI.
+                I believe in writing clean, efficient code and staying at the forefront of AI research
+                to deliver solutions that are both innovative and practical.
+            </p>
+            <p>
+                When I'm not training models or optimizing pipelines, you'll find me exploring new
+                technologies, contributing to open-source projects, or sharing knowledge with the community.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills">
+        <div class="container">
+            <h2>Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-item">Machine Learning</div>
+                <div class="skill-item">Deep Learning</div>
+                <div class="skill-item">NLP</div>
+                <div class="skill-item">Computer Vision</div>
+                <div class="skill-item">Generative AI</div>
+                <div class="skill-item">Python</div>
+                <div class="skill-item">PyTorch</div>
+                <div class="skill-item">TensorFlow</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Links -->
+    <section class="social">
+        <div class="container">
+            <h2>Connect</h2>
+            <div class="social-links">
+                <a href="#" target="_blank" rel="noopener">GitHub</a>
+                <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener">Twitter</a>
+                <a href="mailto:your.email@example.com">Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Santosh. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
